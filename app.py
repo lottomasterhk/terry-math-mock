@@ -850,7 +850,7 @@ else:
     unanswered_questions = [q_num for q_num in range(1, 11) if user_answers.get(q_num) is None]
 
     if submit_clicked and unanswered_questions:
-        st.warning(f"⚠️ 你仲有 {len(unanswered_questions)} 題未答（第 {'、'.join(str(q) for q in unanswered_questions)} 題），答晒10題先可以提交生成報告。")
+        st.markdown(f"<div style='background-color:#4a1414; border:2px solid #e74c3c; border-radius:12px; padding:16px; text-align:center;'><span style='color:#ffffff !important; font-size:18px; font-weight:bold;'>⚠️ 你仲有 {len(unanswered_questions)} 題未答（第 {'、'.join(str(q) for q in unanswered_questions)} 題），答晒10題先可以提交生成報告。</span></div>", unsafe_allow_html=True)
 
     if submit_clicked and not unanswered_questions:
         score = 0

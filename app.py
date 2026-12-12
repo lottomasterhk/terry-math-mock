@@ -926,12 +926,12 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # 經典綠色 WhatsApp 預約試課按鈕
-whatsapp_url = "https://api.whatsapp.com/send/?phone=85292861189&text=Hello+Terry+Sir%2C+%E6%88%91%E5%89%9B%E5%89%9B%E5%96%BA%E7%B6%B2%E4%B8%8A完成初中Mock考試，想預約+%24150%2F45分鐘試課！&type=phone_number&app_absent=0"
+whatsapp_url = "https://api.whatsapp.com/send/?phone=85292861189&text=Hello+Terry+Sir%2C+%E6%88%91%E5%89%9B%E5%89%9B%E5%96%BA%E7%B6%B2%E4%B8%8A%E5%AE%8C%E6%88%90%E5%88%9D%E4%B8%ADMock%E8%80%83%E8%A9%A6%EF%BC%8C%E6%83%B3%E9%A0%90%E7%B4%84%E8%A9%A6%E8%AA%B2%EF%BC%8845%E5%88%86%E9%90%98%EF%BC%9AZoom+%24150%EF%BC%8F%E9%9D%A2%E6%8E%88+%24200%EF%BC%89%EF%BC%81&type=phone_number&app_absent=0"
 st.markdown(f"""
 <div style="text-align: center; margin-top: 25px;">
     <a href="{whatsapp_url}" target="_blank">
         <button style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; padding: 14px 28px; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); width: 100%; transition: 0.3s;">
-            📱 立即 WhatsApp 聯絡 Terry Sir 預約試課 ($150/45分鐘)
+            📱 立即 WhatsApp 聯絡 Terry Sir 預約試課（45分鐘：Zoom $150／面授 $200）
         </button>
     </a>
 </div>

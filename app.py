@@ -116,7 +116,7 @@ correct_answers = {}
 question_topics = {}
 
 if grade is None or exam_stage is None:
-    st.info("👆 請先選擇年級同考試階段，揀好之後就會出現10題評估。")
+    st.markdown("<div style='background-color:#0f2744; border:2px solid #f39c12; border-radius:12px; padding:16px; text-align:center;'><span style='color:#ffeb3b !important; font-size:18px; font-weight:bold;'>👆 請先選擇年級同考試階段，揀好之後就會出現10題評估。</span></div>", unsafe_allow_html=True)
 else:
     # 標題輸出
     st.subheader(f"✍️ 第二步：{grade} {exam_stage} 校本真題級 10 題快測")

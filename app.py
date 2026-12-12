@@ -137,7 +137,7 @@ if grade == "中一 (Form 1)" and "1st Term Test" in exam_stage:
         "B": f"B) +3 > 1/2 > +1.2 > 0 > -3/4 > -2.5",
         "C": f"C) +3 > +1.2 > 1/2 > 0 > -2.5 > -3/4",
         "D": f"D) -2.5 > -3/4 > 0 > 1/2 > +1.2 > +3"
-    }[x], key="f1_t1_q1_ans", label_visibility="collapsed")
+    }[x], index=None, key="f1_t1_q1_ans", label_visibility="collapsed")
     q1_mapping = {"A": f"A) +3 > +1.2 > {f_half} > 0 > -{f_3_4} > -2.5", "B": f"B) +3 > {f_half} > +1.2 > 0 > -{f_3_4} > -2.5", "C": f"C) +3 > +1.2 > {f_half} > 0 > -2.5 > -{f_3_4}", "D": f"D) -2.5 > -{f_3_4} > 0 > {f_half} > +1.2 > +3"}
     q1 = q1_mapping.get(q1_choice)
 
@@ -149,7 +149,7 @@ if grade == "中一 (Form 1)" and "1st Term Test" in exam_stage:
         "B": "B) t km",
         "C": "C) 3t km",
         "D": "D) (10/3)t km"
-    }[x], key="f1_t1_q3_ans", label_visibility="collapsed")
+    }[x], index=None, key="f1_t1_q3_ans", label_visibility="collapsed")
     q3_mapping = {"A": f"A) ({f_2_3})t km", "B": "B) t km", "C": "C) 3t km", "D": f"D) ({f_10_3})t km"}
     q3 = q3_mapping.get(q3_choice)
 
@@ -166,7 +166,7 @@ if grade == "中一 (Form 1)" and "1st Term Test" in exam_stage:
         "B": "B) (2/5)m + 5",
         "C": "C) (2/5)(m - 5)",
         "D": "D) (2/5)(m - 5) + 5"
-    }[x], key="f1_t1_q10_ans", label_visibility="collapsed")
+    }[x], index=None, key="f1_t1_q10_ans", label_visibility="collapsed")
     q10_mapping = {"A": "A) m - 5", "B": f"B) ({f_2_5})m + 5", "C": f"C) ({f_2_5})(m - 5)", "D": f"D) ({f_2_5})(m - 5) + 5"}
     q10 = q10_mapping.get(q10_choice)
 
@@ -264,7 +264,7 @@ elif grade == "中一 (Form 1)" and "2nd Exam" in exam_stage:
         "B) △ABC ~ △ACD (ratio of 2 sides, inc. angle)": "B) $\\triangle ABC \\sim \\triangle ACD$ (ratio of 2 sides, inc. angle)",
         "C) △ABC ~ △CBD (3 sides proportional)": "C) $\\triangle ABC \\sim \\triangle CBD$ (3 sides proportional)",
         "D) △ABC ~ △CBD (ratio of 2 sides, inc. angle)": "D) $\\triangle ABC \\sim \\triangle CBD$ (ratio of 2 sides, inc. angle)"
-    }[x], key="f1_fin_q8")
+    }[x], index=None, key="f1_fin_q8")
     safe_image("images/f1_fin_q9.png", width=390)
     q9 = st.radio("9. Refer to the figure. Which of the following must be true?\n\nI. △QPR ≅ △SRP\n\nII. x = 5\n\nIII. y = 20°", (
         "A) I and II only", 
@@ -276,7 +276,7 @@ elif grade == "中一 (Form 1)" and "2nd Exam" in exam_stage:
         "B) I and III only": "B) I and III only",
         "C) II and III only": "C) II and III only",
         "D) I, II and III": "D) I, II and III"
-    }[x], key="f1_fin_q9")
+    }[x], index=None, key="f1_fin_q9")
     safe_image("images/f1_fin_q10.png", width=390)
     q10 = st.radio("10. Which of the following must be true?", (
         "A) △ABC ≅ △DEF (SSA)", 
@@ -288,7 +288,7 @@ elif grade == "中一 (Form 1)" and "2nd Exam" in exam_stage:
         "B) △ABC ≅ △DEF (SAS)": "B) $\\triangle ABC \\cong \\triangle DEF$ (SAS)",
         "C) △ABC ≅ △PQR (SAS)": "C) $\\triangle ABC \\cong \\triangle PQR$ (SAS)",
         "D) None of the above": "D) None of the above"
-    }[x], key="f1_fin_q10")
+    }[x], index=None, key="f1_fin_q10")
 
     user_answers = {1: q1, 2: q2, 3: q3, 4: q4, 5: q5, 6: q6, 7: q7, 8: q8, 9: q9, 10: q10}
     correct_answers = {
@@ -339,7 +339,7 @@ elif grade == "中二 (Form 2)" and "1st Term Test" in exam_stage:
         "B": "B) 1 / (m + 1)",
         "C": "C) (m + 5) / (m² - 1)",
         "D": "D) (m - 5) / (m² - 1)"
-    }[x], key="f2_t1_q8_ans", label_visibility="collapsed")
+    }[x], index=None, key="f2_t1_q8_ans", label_visibility="collapsed")
     q8_mapping = {"A": f"A) {f_1_m_1}", "B": f"B) {f_1_m_1_alt}", "C": f"C) {f_m_5_sq}", "D": f"D) {f_m_5_neg}"}
     q8 = q8_mapping.get(q8_choice)
 
@@ -353,7 +353,7 @@ elif grade == "中二 (Form 2)" and "1st Term Test" in exam_stage:
         "B": "B) n² - m",
         "C": "C) n² - m/2",
         "D": "D) (n²)/2 - m"
-    }[x], key="f2_t1_q10_ans", label_visibility="collapsed")
+    }[x], index=None, key="f2_t1_q10_ans", label_visibility="collapsed")
     q10_mapping = {"A": f"A) ({f_half})(n² - m)", "B": "B) n² - m", "C": "C) n² - m/2", "D": f"D) ({f_half})n² - m"}
     q10 = q10_mapping.get(q10_choice)
 
@@ -413,7 +413,7 @@ elif grade == "中二 (Form 2)" and "2nd Term Test" in exam_stage:
         "B": "B) 1",
         "C": "C) 4/3",
         "D": "D) 5/13"
-    }[x], key="f2_t2_q1_ans", label_visibility="collapsed")
+    }[x], index=None, key="f2_t2_q1_ans", label_visibility="collapsed")
     q1_mapping = {"A": f"A) {f_13_5}", "B": "B) 1", "C": f"C) {f_4_3}", "D": f"D) {f_5_13}"}
     q1 = q1_mapping.get(q1_choice)
 
@@ -427,7 +427,7 @@ elif grade == "中二 (Form 2)" and "2nd Term Test" in exam_stage:
         "B": "B) 21 : 25",
         "C": "C) 10 : 9",
         "D": "D) 37 : 27"
-    }[x], key="f2_t2_q5_ans", label_visibility="collapsed")
+    }[x], index=None, key="f2_t2_q5_ans", label_visibility="collapsed")
     q5_mapping = {"A": "A) 22 : 27", "B": "B) 21 : 25", "C": "C) 10 : 9", "D": "D) 37 : 27"}
     q5 = q5_mapping.get(q5_choice)
 
@@ -445,7 +445,7 @@ elif grade == "中二 (Form 2)" and "2nd Term Test" in exam_stage:
         "B) I and III only": "B) I and III only",
         "C) II and III only": "C) II and III only",
         "D) I, II and III": "D) I, II and III"
-    }[x], key="f2_t2_q8")
+    }[x], index=None, key="f2_t2_q8")
     safe_image("images/f2_t2_q9.png", width=390)
     q9 = st.radio("9. In the figure, ABC and FED are straight lines, where AB = BC = DE = EF. It is given that AC || FD and AF || CD. Which of the following must be true?\n\nI. $\\triangle ABF \\cong \\triangle EFB$\n\nII. $\\triangle EFB \\cong \\triangle EDB$\n\nIII. $\\triangle CBD \\cong \\triangle ABF$", (
         "A) I and III only", 
@@ -457,7 +457,7 @@ elif grade == "中二 (Form 2)" and "2nd Term Test" in exam_stage:
         "B) I only": "B) I only",
         "C) II only": "C) II only",
         "D) II and III only": "D) II and III only"
-    }[x], key="f2_t2_q9")
+    }[x], index=None, key="f2_t2_q9")
     safe_image("images/f2_t2_q10.png", width=390)
     q10 = st.radio("10. In the figure, ABCD is a square and triangle CED is an equilateral triangle. If DE = DG and DG || EF, find x.", ("A) 34°", "B) 36°", "C) 39°", "D) 41°"), index=None, key="f2_t2_q10")
 
@@ -494,7 +494,7 @@ elif grade == "中二 (Form 2)" and "2nd Exam" in exam_stage:
         "B) I and III only": "B) I and III only",
         "C) II and III only": "C) II and III only",
         "D) I, II and III": "D) I, II and III"
-    }[x], key="f2_fin_q7")
+    }[x], index=None, key="f2_fin_q7")
 
     safe_image("images/f2_fin_q8.png", width=390)
     
@@ -509,7 +509,7 @@ elif grade == "中二 (Form 2)" and "2nd Exam" in exam_stage:
         "B": "B) sin β / cos α",
         "C": "C) sin α cos β",
         "D": "D) cos α sin β"
-    }[x], key="f2_fin_q8_ans", label_visibility="collapsed")
+    }[x], index=None, key="f2_fin_q8_ans", label_visibility="collapsed")
     
     q8_mapping = {
         "A": f"A) {f_cos_beta_sin_alpha}", 
@@ -562,7 +562,7 @@ elif grade == "中三 (Form 3)" and "1st Term Test" in exam_stage:
         "B": "B) 20",
         "C": "C) 24",
         "D": "D) 80"
-    }[x], key="f3_t1_q5_ans", label_visibility="collapsed")
+    }[x], index=None, key="f3_t1_q5_ans", label_visibility="collapsed")
     q5_mapping = {"A": f"A) {f_10_3}", "B": "B) 20", "C": "C) 24", "D": "D) 80"}
     q5 = q5_mapping.get(q5_choice)
 
@@ -618,7 +618,7 @@ elif grade == "中三 (Form 3)" and "1st Exam" in exam_stage:
         "B": "B) -1.",
         "C": "C) 3¹²³.",
         "D": "D) 1 / (3¹²³)."
-    }[x], key="f3_ex1_q1_ans", label_visibility="collapsed")
+    }[x], index=None, key="f3_ex1_q1_ans", label_visibility="collapsed")
     q1_mapping = {"A": "A) 1.", "B": "B) -1.", "C": "C) 3¹²³.", "D": f"D) {f_1_3123}."}
     q1 = q1_mapping.get(q1_choice)
 
@@ -628,7 +628,7 @@ elif grade == "中三 (Form 3)" and "1st Exam" in exam_stage:
         "B": "B) -15",
         "C": "C) -14",
         "D": "D) -3"
-    }[x], key="f3_ex1_q2_ans", label_visibility="collapsed")
+    }[x], index=None, key="f3_ex1_q2_ans", label_visibility="collapsed")
     q2_mapping = {"A": "A) -24", "B": "B) -15", "C": "C) -14", "D": "D) -3"}
     q2 = q2_mapping.get(q2_choice)
     
@@ -638,7 +638,7 @@ elif grade == "中三 (Form 3)" and "1st Exam" in exam_stage:
         "B": f"B) x <= 9/16",
         "C": f"C) x >= -9/16",
         "D": f"D) x >= 9/16"
-    }[x], key="f3_ex1_q3_ans", label_visibility="collapsed")
+    }[x], index=None, key="f3_ex1_q3_ans", label_visibility="collapsed")
     q3_mapping = {
         "A": f"A) x <= -{f_9_16}", 
         "B": f"B) x <= {f_9_16}", 
@@ -661,7 +661,7 @@ elif grade == "中三 (Form 3)" and "1st Exam" in exam_stage:
         "B": "B) 1/6",
         "C": "C) 1/4",
         "D": "D) 1/3"
-    }[x], key="f3_ex1_q7_ans", label_visibility="collapsed")
+    }[x], index=None, key="f3_ex1_q7_ans", label_visibility="collapsed")
     q7_mapping = {"A": f"A) {f_1_12}", "B": f"B) {f_1_6}", "C": f"C) {f_1_4}", "D": f"D) {f_1_3}"}
     q7 = q7_mapping.get(q7_choice)
 

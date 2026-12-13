@@ -1,5 +1,25 @@
 import streamlit as st
 import os
+import json
+import threading
+import urllib.request
+
+# 評估記錄（Google Sheet via Apps Script）：只記事件/年級/階段/分數，唔收集個人資料
+LOG_URL = "https://script.google.com/macros/s/AKfycbzuNsRSGGsyGqRvHkejjl-FzPoPnKCHadcQwfzWTnICnwXllNGzH4wPaAPNdmCXDONdLQ/exec"
+
+def log_event(event, grade="", stage="", score=""):
+    flag = f"logged_{event}_{grade}_{stage}"
+    if st.session_state.get(flag):
+        return
+    st.session_state[flag] = True
+    payload = json.dumps({"event": event, "grade": grade or "", "stage": stage or "", "score": score}).encode("utf-8")
+    def _send():
+        try:
+            req = urllib.request.Request(LOG_URL, data=payload, headers={"Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=30)
+        except Exception:
+            pass
+    threading.Thread(target=_send, daemon=True).start()
 
 # 網頁基本設定 (頁面標題與佈局)
 st.set_page_config(
@@ -118,6 +138,7 @@ question_topics = {}
 if grade is None or exam_stage is None:
     st.markdown("<div style='background-color:#0f2744; border:2px solid #f39c12; border-radius:12px; padding:16px; text-align:center;'><span style='color:#ffeb3b !important; font-size:18px; font-weight:bold;'>👆 請先選擇年級同考試階段，揀好之後就會出現10題評估。</span></div>", unsafe_allow_html=True)
 else:
+    log_event("assessment_start", grade, exam_stage)
     # 標題輸出
     st.subheader(f"✍️ 第二步：{grade} {exam_stage} 校本真題級 10 題快測")
     st.markdown(f"請認真完成以下精選實戰試題：")
@@ -865,6 +886,7 @@ else:
                         wrong_topics.append(question_topics[q_num])
             
         predicted_score = score * 10
+        log_event("assessment_complete", grade, exam_stage, predicted_score)
         
         st.balloons()
     
@@ -929,7 +951,7 @@ st.markdown("""
 whatsapp_url = "https://api.whatsapp.com/send/?phone=85292861189&text=Hello+Terry+Sir%2C+%E6%88%91%E5%89%9B%E5%89%9B%E5%96%BA%E7%B6%B2%E4%B8%8A%E5%AE%8C%E6%88%90%E5%88%9D%E4%B8%ADMock%E8%80%83%E8%A9%A6%EF%BC%8C%E6%83%B3%E9%A0%90%E7%B4%84%E8%A9%A6%E8%AA%B2%EF%BC%8845%E5%88%86%E9%90%98%EF%BC%9AZoom+%24150%EF%BC%8F%E9%9D%A2%E6%8E%88+%24200%EF%BC%89%EF%BC%81&type=phone_number&app_absent=0"
 st.markdown(f"""
 <div style="text-align: center; margin-top: 25px;">
-    <a href="{whatsapp_url}" target="_blank">
+    <a href="{whatsapp_url}" target="_blank" onclick="try{{fetch('{LOG_URL}',{{method:'POST',mode:'no-cors',headers:{{'Content-Type':'text/plain'}},body:JSON.stringify({{event:'whatsapp_click',grade:'{grade or ""}',stage:'{exam_stage or ""}',score:''}})}})}}catch(e){{}}">
         <button style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; padding: 14px 28px; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); width: 100%; transition: 0.3s;">
             📱 立即 WhatsApp 聯絡 Terry Sir 預約試課（45分鐘：Zoom $150／面授 $200）
         </button>

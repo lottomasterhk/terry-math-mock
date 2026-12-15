@@ -3,6 +3,7 @@ import os
 import json
 import threading
 import urllib.request
+import urllib.parse
 
 # 評估記錄（Google Sheet via Apps Script）：只記事件/年級/階段/分數，唔收集個人資料
 LOG_URL = "https://script.google.com/macros/s/AKfycbzuNsRSGGsyGqRvHkejjl-FzPoPnKCHadcQwfzWTnICnwXllNGzH4wPaAPNdmCXDONdLQ/exec"
@@ -887,6 +888,7 @@ else:
             
         predicted_score = score * 10
         log_event("assessment_complete", grade, exam_stage, predicted_score)
+        st.session_state["assessment_result"] = {"grade": grade, "stage": exam_stage, "score": score, "predicted": predicted_score, "weak": wrong_topics}
         
         st.balloons()
     
@@ -948,7 +950,13 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # 經典綠色 WhatsApp 預約試課按鈕
-whatsapp_url = "https://api.whatsapp.com/send/?phone=85292861189&text=Hello+Terry+Sir%2C+%E6%88%91%E5%89%9B%E5%89%9B%E5%96%BA%E7%B6%B2%E4%B8%8A%E5%AE%8C%E6%88%90%E5%88%9D%E4%B8%ADMock%E8%80%83%E8%A9%A6%EF%BC%8C%E6%83%B3%E9%A0%90%E7%B4%84%E8%A9%A6%E8%AA%B2%EF%BC%8845%E5%88%86%E9%90%98%EF%BC%9AZoom+%24150%EF%BC%8F%E9%9D%A2%E6%8E%88+%24200%EF%BC%89%EF%BC%81&type=phone_number&app_absent=0"
+_result = st.session_state.get("assessment_result")
+if _result:
+    _weak = "、".join(_result["weak"]) if _result["weak"] else "冇弱項（滿分）"
+    _msg = f"Hello Terry Sir，我剛剛完成免費10題數學評估。年級：{_result['grade']}；階段：{_result['stage']}；分數：{_result['predicted']}分（{_result['score']}/10題）；弱項：{_weak}。想預約試課（45分鐘：Zoom $150／面授 $200）。"
+else:
+    _msg = "Hello Terry Sir，我想查詢試課詳情（45分鐘：Zoom $150／面授 $200）。"
+whatsapp_url = "https://api.whatsapp.com/send/?phone=85292861189&text=" + urllib.parse.quote(_msg) + "&type=phone_number&app_absent=0"
 st.markdown(f"""
 <div style="text-align: center; margin-top: 25px;">
     <a href="{whatsapp_url}" target="_blank" onclick="try{{fetch('{LOG_URL}',{{method:'POST',mode:'no-cors',headers:{{'Content-Type':'text/plain'}},body:JSON.stringify({{event:'whatsapp_click',grade:'{grade or ""}',stage:'{exam_stage or ""}',score:''}})}})}}catch(e){{}}">
